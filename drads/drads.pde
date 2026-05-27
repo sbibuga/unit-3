@@ -48,16 +48,16 @@ void draw() {
   line(170,90,170,800);
   line(170,90,1000,90);
   
+  // stamp tactiles and indicator
+  joe(160,12);
+  joe(240,12);
+  
   // size slider
   strokeWeight(brushSize);
   line(370,45,800,45);
   fill(0);
   circle(sizeX,45,30);
   strokeWeight(5);
-  
-  // stamp tactiles and indicator
-  joe(160,12);
-  joe(240,12);
   
   // stamp buttons
   image(yeet,240,12,70,70);
