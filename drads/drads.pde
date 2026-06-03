@@ -54,6 +54,7 @@ void draw() {
   
   // size slider
   strokeWeight(brushSize);
+  stroke(0);
   line(370,45,800,45);
   fill(0);
   circle(sizeX,45,30);
@@ -222,12 +223,24 @@ void mousePressed() {
   }
 }
 
-// key released (clear button = c)
+// key released
 void keyReleased() {
+  
+  // clear canvas
   if (key == 'c') {
     fill(255);
     noStroke();
     rect(170,90,830,710);
+  }
+  
+  // save
+  if (key == 's') {
+    selectOutput("Choose a name for your new image file", "saveImage");
+  }
+  
+  // load
+  if (key == 'l') {
+    selectInput("Choose an image to load", "openImage");
   }
 }
 
@@ -249,4 +262,24 @@ void joe(int x,int y) {
   }
   noStroke();
   rect(x-3,y-3,76,76);
+}
+
+// save image
+void saveImage(File f) {
+  if (f != null) {
+    PImage canvas = get(172,92,width-172,height-92);
+    canvas.save(f.getAbsolutePath());
+  }
+}
+
+// load image
+void openImage(File f) {
+  if (f != null) {
+    int retries = 0;
+    while(retries < 100) {
+      PImage pic = loadImage(f.getPath());
+      image(pic,172,92);
+      retries += 1;
+    }
+  }
 }
